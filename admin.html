@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel - STAR PHONE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body style="padding:20px">
+
+<h1 style="color:gold">⚙️ لوحة إدارة STAR PHONE</h1>
+
+<h3>إضافة منتج جديد</h3>
+
+<input id="pName" placeholder="اسم المنتج">
+<input id="pPrice" placeholder="السعر">
+<input id="pImage" placeholder="رابط الصورة">
+<input id="pCategory" placeholder="التصنيف">
+
+<button class="gold-btn" onclick="addProduct()">
+إضافة
+</button>
+
+<hr>
+
+<h3>المنتجات</h3>
+<div id="adminList"></div>
+
+<script src="script.js"></script>
+
+<script>
+function addProduct(){
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+products.push({
+name: document.getElementById("pName").value,
+price: document.getElementById("pPrice").value,
+image: document.getElementById("pImage").value,
+category: document.getElementById("pCategory").value
+});
+
+localStorage.setItem("products", JSON.stringify(products));
+
+showToast("تم إضافة المنتج");
+
+loadAdmin();
+}
+
+function loadAdmin(){
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+let box = document.getElementById("adminList");
+
+box.innerHTML = "";
+
+products.forEach((p,i)=>{
+
+box.innerHTML += `
+<div class="product-card">
+<h3>${p.name}</h3>
+<p>${p.price}</p>
+<button onclick="deleteProduct(${i})">حذف</button>
+</div>
+`;
+
+});
+}
+
+function deleteProduct(i){
+
+let products = JSON.parse(localStorage.getItem("products"));
+products.splice(i,1);
+
+localStorage.setItem("products", JSON.stringify(products));
+
+loadAdmin();
+}
+
+loadAdmin();
+</script>
+
+</body>
+</html>

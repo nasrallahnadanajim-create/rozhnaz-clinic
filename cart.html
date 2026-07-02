@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلة المشتريات - STAR PHONE</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+<nav>
+<h2 style="color:gold">🛒 سلة المشتريات</h2>
+<a href="index.html" class="gold-btn">رجوع</a>
+</nav>
+</header>
+
+<section style="padding:40px 5%">
+
+<div id="cartItems"></div>
+
+<h2 id="totalPrice" style="color:gold; margin-top:20px;"></h2>
+
+<button class="gold-btn" onclick="sendOrder()">
+إتمام الطلب عبر واتساب
+</button>
+
+<button class="outline-btn" onclick="clearCart()">
+تفريغ السلة
+</button>
+
+</section>
+
+<script src="script.js"></script>
+
+<script>
+// عرض السلة
+function loadCart(){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let container = document.getElementById("cartItems");
+let total = 0;
+
+container.innerHTML = "";
+
+cart.forEach((item,index)=>{
+
+total += item.price;
+
+container.innerHTML += `
+<div class="product-card" style="margin-bottom:15px;">
+<h3>${item.name}</h3>
+<p>${item.price} IQD</p>
+
+<button class="add-cart" onclick="removeItem(${index})">
+حذف
+</button>
+</div>
+`;
+
+});
+
+document.getElementById("totalPrice").innerText =
+"المجموع: " + total + " IQD";
+
+}
+
+function removeItem(index){
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+cart.splice(index,1);
+localStorage.setItem("cart",JSON.stringify(cart));
+loadCart();
+}
+
+function clearCart(){
+localStorage.removeItem("cart");
+loadCart();
+}
+
+loadCart();
+</script>
+
+</body>
+</html>

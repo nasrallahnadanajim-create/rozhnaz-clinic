@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STAR PHONE | هواتف واكسسوارات</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header>
+<nav>
+<div class="logo">
+<img src="images/logo.jpg" alt="STAR PHONE">
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<ul id="mobileMenu">
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#products">المنتجات</a></li>
+<li><a href="#offers">العروض</a></li>
+<li><a href="#services">الخدمات</a></li>
+<li><a href="#games">الألعاب</a></li>
+<li><a href="#contact">اتصل بنا</a></li>
+</ul>
+
+<a href="cart.html" class="cart-icon">🛒 <span id="cartCount">0</span></a>
+</nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+<h1>STAR PHONE</h1>
+<p>هواتف وإكسسوارات بأسعار مناسبة</p>
+
+<a href="#products" class="gold-btn">تصفح المنتجات</a>
+</section>
+
+<!-- بحث -->
+<section class="search-section">
+<h2>🔍 البحث</h2>
+<input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+</section>
+<!-- الخدمات -->
+<section class="services" id="services">
+<h2>خدماتنا</h2>
+
+<div class="service-grid">
+<div class="service-card"><i class="fas fa-mobile"></i> هواتف</div>
+<div class="service-card"><i class="fas fa-headphones"></i> إكسسوارات</div>
+<div class="service-card"><i class="fas fa-sim-card"></i> شرائح</div>
+<div class="service-card"><i class="fas fa-print"></i> طباعة</div>
+</div>
+</section>
+
+<!-- العروض -->
+<section id="offers">
+<h2>🔥 العروض</h2>
+
+<div class="product-grid">
+
+<div class="product-card" data-category="charger">
+<img src="images/product3.jpg">
+<h3>Fast Charger</h3>
+<p>18,000 IQD</p>
+<button onclick="addToCart('Fast Charger',18000)">إضافة</button>
+</div>
+
+<div class="product-card" data-category="earbuds">
+<img src="images/product6.jpg">
+<h3>Bluetooth Earbuds</h3>
+<p>25,000 IQD</p>
+<button onclick="addToCart('Earbuds',25000)">إضافة</button>
+</div>
+
+</div>
+</section>
+<!-- المنتجات -->
+<section id="products">
+<h2>المنتجات</h2>
+
+<div class="product-grid">
+
+<div class="product-card" data-category="powerbank">
+<img src="images/product2.jpg">
+<h3>Power Bank</h3>
+<p>35,000 IQD</p>
+<button onclick="addToCart('Power Bank',35000)">🛒 إضافة</button>
+</div>
+
+<div class="product-card" data-category="phones">
+<img src="images/product7.jpg">
+<h3>Samsung S24 Ultra</h3>
+<p>1,250,000 IQD</p>
+<button onclick="addToCart('S24 Ultra',1250000)">🛒 إضافة</button>
+</div>
+
+</div>
+</section>
+
+<!-- الاتصال -->
+<section id="contact">
+<h2>📞 اتصل بنا</h2>
+
+<p>📱 +9647843009005</p>
+<p>📍 العراق - كركوك - الحويجة - العباسي</p>
+<p>📷 Instagram: X__3J</p>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>© 2026 STAR PHONE</p>
+</footer>
+
+<!-- زر العودة -->
+<button id="scrollTopBtn">↑</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
